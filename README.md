@@ -1,60 +1,46 @@
 # AI Fitness App
 
-## Project Overview
-
-AI Fitness App is a web-based fitness and nutrition application created for CMSC 355. The goal of this project is to help users manage their fitness goals by providing access to workout tools, calorie tracking, exercise information, and an AI assistant feature.
+A one-page fitness tracker for logging meals and exercises, with an assistant that builds a week of meals and workouts from ten questions. Created as a group project for CMSC 355 (Software Engineering).
 
 ## Features
 
-- Home page with navigation to different fitness tools
-- Exercise section for workout-related information
-- Calorie section for nutrition and tracking support
-- AI assistant section for fitness-related help
-- Clean and simple user interface built with HTML, CSS, and JavaScript
+- **Calories:** add, edit and remove foods, and see the total against a daily goal.
+- **Exercises:** log reps and weight, and see which plates to load on a 45 lb bar.
+- **Fitness assistant:** answers become a calorie target, macros, seven days of meals and a workout schedule. The meals and exercises can be sent straight to the logs.
+- **Private:** everything is saved in the browser with `localStorage`. There is no server or account.
 
-## Technologies Used
+## How the assistant works
 
-- HTML
-- CSS
-- JavaScript
-- GitHub Pages
+The assistant is rule based. It does not call an outside AI model, so it needs no API key and works offline.
 
-## How to Run the Project
+1. It asks ten questions and checks each answer.
+2. Calories come from the Mifflin-St Jeor formula, multiplied by activity level and adjusted for the goal.
+3. Foods carry tags such as `meat` or `gluten`, and each diet filters out the tags it can't have.
+4. Workouts are picked from lists based on goal, equipment, level and time.
 
-To run the project locally, download the repository and open the `index.html` file in a web browser.
+The results are general estimates, not medical advice.
 
-You can also use VS Code Live Server:
+## Files
 
-1. Open the project folder in VS Code.
-2. Open `index.html`.
-3. Right-click the file.
-4. Select `Open with Live Server`.
+| File | What it does |
+|------|--------------|
+| `index.html` | The page |
+| `styles.css` | Layout, colors and animations |
+| `js/planner.js` | The math and rules behind the meal and workout plans |
+| `js/tracker.js` | The calorie and exercise logs, saving, and the plate calculator |
+| `js/assistant.js` | The chat questions and showing the plan |
+| `js/motion.js` | Scroll animations |
 
-## GitHub Pages
+## Run it
 
-This project can be published using GitHub Pages.
+Download the repository and open `index.html` in a browser. There is nothing to install.
 
-After uploading the files to GitHub:
+To publish it with GitHub Pages, go to **Settings > Pages**, choose **Deploy from a branch**, and pick `main` and `/ (root)`.
 
-1. Go to the repository settings.
-2. Click `Pages`.
-3. Set the source to `Deploy from a branch`.
-4. Select the `main` branch and `/root` folder.
-5. Save the changes.
-6. Open the generated GitHub Pages link.
+## Built with
+
+HTML, CSS and JavaScript, with no frameworks.
 
 ## Contributors
 
-- Jason Arias
-- Add groupmate name here
-- Add groupmate name here
-- Add groupmate name here
-
-## Course
-
-CMSC 355  
-Software Engineering
-
-## Status
-
-This project was created as a group software engineering project and is currently a class project submission.
+Jason Arias, with classmates from CMSC 355.

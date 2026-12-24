@@ -1,29 +1,153 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en">
 <head>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="home-page.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Fitness App</title>
+  <meta name="description" content="Log meals and exercises, and get a week of meals and workouts from a short chat.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <!-- defer runs these in order after the page is parsed. plain scripts also work when index.html is opened by double-clicking. -->
+  <script defer src="js/planner.js"></script>
+  <script defer src="js/tracker.js"></script>
+  <script defer src="js/assistant.js"></script>
+  <script defer src="js/motion.js"></script>
 </head>
 <body>
-    <div class="center-page">
-        <div class="card" role="region" aria-labelledby="home-title">
-            <div class="hero">
-                <h1 id="home-title" class="title">Welcome</h1>
-                <p class="subtitle">Track meals, monitor calories, and stay on top of your goals.</p>
 
-                <div class="cta-wrap">
-                    <a class="cta ios" href="calories/food-list.html" role="button" aria-label="Track Calories">Track Calories</a>
-                </div>
-                <div class="cta-wrap">
-                    <a class="cta ios" href="exercises/exercise-list.html" role="button" aria-label="Track Exercises">Track Exercises</a>
-                </div>
-                <div class="cta-wrap">
-                    <a class="cta ios" href="ai-assistant/ai-assistant.html" role="button" aria-label="AI Fitness Assistant">AI Fitness Assistant</a>
-                </div>
-
-                <p class="meta">Lightweight, private tracking stored only in your browser.</p>
-            </div>
-        </div>
+  <header class="hero">
+    <nav aria-label="Main">
+      <a href="#calories">Calories</a>
+      <a href="#exercises">Exercises</a>
+      <a href="#assistant">Assistant</a>
+    </nav>
+    <div class="intro">
+      <h1>AI Fitness App</h1>
+      <p>Log what you eat, log what you lift, and get a week of meals and workouts from a short chat.</p>
+      <a class="button" href="#assistant">Build my plan</a>
     </div>
+    <!-- weight plate that rolls along the floor as the page scrolls -->
+    <svg class="roller" viewBox="0 0 600 600" aria-hidden="true">
+      <defs>
+        <path id="arc-top" d="M95 300a205 205 0 0 1 410 0"/>
+        <path id="arc-bottom" d="M60 300a240 240 0 0 0 480 0"/>
+      </defs>
+      <circle cx="300" cy="300" r="298" fill="#b01f22"/>
+      <circle cx="300" cy="300" r="286" fill="#e0312f"/>
+      <circle cx="300" cy="300" r="166" fill="#b01f22"/>
+      <circle cx="300" cy="300" r="156" fill="#c92a2a"/>
+      <text><textPath href="#arc-top" startOffset="50%">EAT WELL</textPath></text>
+      <text class="low"><textPath href="#arc-bottom" startOffset="50%">LIFT WELL</textPath></text>
+      <circle cx="300" cy="300" r="84" fill="#8b9098"/>
+      <circle cx="300" cy="300" r="76" fill="#c9cdd2"/>
+      <g fill="#7d828a"><circle cx="300" cy="244" r="8"/><circle cx="356" cy="300" r="8"/><circle cx="300" cy="356" r="8"/><circle cx="244" cy="300" r="8"/></g>
+      <circle cx="300" cy="300" r="36" fill="#17181b"/>
+    </svg>
+  </header>
+
+  <main>
+    <section id="calories" class="band split">
+      <div class="side">
+        <h2 class="rise">Calories</h2>
+        <div class="ring rise">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="86"/>
+            <circle id="calorie-ring" cx="100" cy="100" r="86" pathLength="1"/>
+          </svg>
+          <p><b id="calorie-total">0</b> <span id="calorie-left"></span></p>
+        </div>
+        <label class="goal" for="calorie-goal">Daily goal
+          <input id="calorie-goal" type="number" min="1" inputmode="numeric">
+        </label>
+      </div>
+      <div>
+        <form class="rise" autocomplete="off">
+          <label class="wide">Food <input name="name" type="text" required maxlength="80" placeholder="Chicken and rice"></label>
+          <label>Calories <input name="calories" type="number" required min="0" inputmode="numeric" placeholder="520"></label>
+          <div class="buttons"><button type="submit">Add food</button><button type="button" class="cancel quiet" hidden>Cancel</button></div>
+        </form>
+        <p class="status" role="status"><span></span> <button type="button" class="link">Undo</button></p>
+        <ul class="log"></ul>
+        <p class="empty">Nothing logged yet. Add your first meal above.</p>
+        <button type="button" class="clear link">Clear the list for a new day</button>
+        <template>
+          <li><div><span class="name"></span></div><p><b class="amount"></b> cal</p><div class="row-actions"><button type="button" class="edit link">Edit</button><button type="button" class="remove link">Remove</button></div></li>
+        </template>
+      </div>
+    </section>
+
+    <div class="dark">
+      <!-- pinned scene: plates slide onto the bar while you scroll, then it gets lifted -->
+      <section class="lift" aria-label="Loading a barbell">
+        <div class="stage">
+          <div class="captions">
+            <p class="on">Log a weight.</p>
+            <p>See which plates to load.</p>
+            <p>Lift it.</p>
+          </div>
+          <div class="scene-bar"></div>
+          <p class="scene-total" aria-hidden="true"><b>45</b> lbs</p>
+        </div>
+      </section>
+
+      <section id="exercises" class="band">
+        <h2 class="rise">Exercises</h2>
+        <form class="rise" autocomplete="off">
+          <label class="wide">Exercise <input name="name" type="text" required maxlength="80" placeholder="Bench press"></label>
+          <label>Reps <input name="reps" type="number" required min="0" inputmode="numeric" placeholder="8"></label>
+          <label>Weight (lbs) <input name="weight" type="number" required min="0" max="1500" step="any" inputmode="decimal" placeholder="135"></label>
+          <div class="buttons"><button type="submit">Add exercise</button><button type="button" class="cancel quiet" hidden>Cancel</button></div>
+        </form>
+        <p class="status" role="status"><span></span> <button type="button" class="link">Undo</button></p>
+        <ul class="log"></ul>
+        <p class="empty">No exercises yet. Add one above to see how to load the bar.</p>
+        <button type="button" class="clear link">Clear the list</button>
+        <template>
+          <li><div><span class="name"></span><small class="plates"></small></div><div class="bar"></div><p><b class="weight"></b><span class="amount"></span></p><div class="row-actions"><button type="button" class="edit link">Edit</button><button type="button" class="remove link">Remove</button></div></li>
+        </template>
+      </section>
+    </div>
+
+    <section id="assistant" class="band split">
+      <div class="side">
+        <h2 class="rise">Fitness assistant</h2>
+        <p class="lead rise">Answer ten questions and get a calorie target, seven days of meals and a workout schedule that fits your time and equipment.</p>
+      </div>
+      <div class="chat rise">
+        <div class="chat-top"><label for="chat-progress">Question 1 of 10</label><progress id="chat-progress" max="10" value="0"></progress></div>
+        <div id="chat-messages" role="log" aria-live="polite" tabindex="0" aria-label="Chat"></div>
+        <div id="quick-options"></div>
+        <form id="chat-form" autocomplete="off">
+          <input id="chat-input" type="text" aria-label="Your answer">
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="plan" class="band" hidden>
+      <h2>Your week</h2>
+      <dl id="plan-figures"></dl>
+      <h3>Workouts</h3>
+      <ol id="plan-workouts"></ol>
+      <h3>Meals</h3>
+      <p id="plan-diets"></p>
+      <ol id="plan-meals"></ol>
+      <div class="buttons">
+        <button type="button" id="save-diet">Log today's meals</button>
+        <button type="button" id="save-workout">Log these exercises</button>
+        <button type="button" id="new-plan" class="quiet">Start a new plan</button>
+      </div>
+      <p id="plan-status" role="status"></p>
+      <p class="fine">These are general estimates, not medical advice. Check ingredients against any allergies.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Your data stays in this browser.</p>
+    <a href="https://github.com/jasonariasuni/AI-Fitness-App">Code on GitHub</a>
+  </footer>
+
 </body>
 </html>
